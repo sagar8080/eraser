@@ -1,0 +1,13 @@
+[package]
+name = "eraser-rules"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "Rule packs and validation for Eraser"
+
+[dependencies]
+globset.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_yaml.workspace = true
+thiserror.workspace = true

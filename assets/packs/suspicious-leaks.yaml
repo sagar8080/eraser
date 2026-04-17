@@ -1,0 +1,34 @@
+schema_version: 1
+id: suspicious-leaks
+version: "0.1.0"
+title: Suspicious exfiltration / leak hosting patterns (heuristic)
+rules:
+  - id: discord_webhook_url
+    category: suspicious_leak
+    severity: high
+    tags: [exfil, webhook]
+    description: Discord webhook URL (often abused for quick exfil)
+    regex: 'https://discord(?:app)?\.com/api/webhooks/[0-9]+/[A-Za-z0-9_-]+'
+    paths_include: ['**/*']
+    paths_exclude: ['**/*.md', '**/node_modules/**', '**/target/**']
+    max_blob_bytes: 1048576
+
+  - id: generic_pastebin_url
+    category: suspicious_leak
+    severity: low
+    tags: [exfil, hosting]
+    description: Paste-style hosting URL (may be benign; tune in CI baselines)
+    regex: 'https?://(pastebin\.com|paste\.ee|dpaste\.com)/[^\s)]+'
+    paths_include: ['**/*']
+    paths_exclude: ['**/*.md']
+    max_blob_bytes: 1048576
+
+  - id: slack_webhook_url
+    category: suspicious_leak
+    severity: high
+    tags: [exfil, webhook, slack]
+    description: Slack incoming webhook URL
+    regex: 'https://hooks\.slack\.com/services/[A-Za-z0-9_/+-]+'
+    paths_include: ['**/*']
+    paths_exclude: ['**/*.md']
+    max_blob_bytes: 1048576

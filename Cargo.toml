@@ -1,0 +1,31 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/eraser",
+    "crates/eraser-core",
+    "crates/eraser-rules",
+    "crates/eraser-output",
+]
+
+[workspace.package]
+edition = "2021"
+license = "MIT OR Apache-2.0"
+rust-version = "1.74"
+
+[workspace.dependencies]
+anyhow = "1.0"
+clap = { version = "4.5", features = ["derive"] }
+eraser-core = { path = "crates/eraser-core" }
+eraser-output = { path = "crates/eraser-output" }
+eraser-rules = { path = "crates/eraser-rules" }
+git2 = { version = "0.19", default-features = false, features = ["vendored-libgit2"] }
+globset = "0.4"
+hex = "0.4"
+regex = "1.11"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+sha2 = "0.10"
+thiserror = "2.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
